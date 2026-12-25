@@ -1,20 +1,23 @@
 /* The hero map. Heights come from open elevation tiles (assets/terrain.bin, a
    380 x 285 grid around Kriva Palanka, 2 m steps). Everything drawn here is
    computed in the browser: relief shading, contours every 50 m, and one
-   contour that follows the height under the pointer. No libraries. */
+   contour that follows the height under the pointer. No libraries.
+   Snow is live: depths from a weather model (Open-Meteo, DWD ICON) on a 7 km
+   grid, fitted to the terrain so the snow line follows the slopes. */
 (() => {
   const hero = document.querySelector('.hero');
   const base = document.getElementById('map');
   const live = document.getElementById('map-live');
   const outH = document.getElementById('read-h');
   const outP = document.getElementById('read-p');
+  const note = document.getElementById('read-note'), hint = note.innerHTML;
   if (!hero || !base.getContext) return;
 
   const INK = '16,37,45';
   const STEP = 50, INDEX = 250;
   const PALANKA = [22.3317, 42.2019], RUEN = [22.5169, 42.1586];
   const still = matchMedia('(prefers-reduced-motion: reduce)');
-  let W, H, z, west, east, south, north, view, frame = 0, revealed = false;
+  let pointed = false, W, H, z, west, east, south, north, view, frame = 0, revealed = false;
 
   const merc = lat => Math.asinh(Math.tan(lat * Math.PI / 180));
   const unmerc = m => Math.atan(Math.sinh(m)) * 180 / Math.PI;
@@ -105,6 +108,57 @@
     return c;
   }
 
+  /* Snow. Each model point has a depth and the height the model believes it is
+     at. A place on the map takes the depth of points that are near it AND at a
+     similar height, so a valley never borrows snow from the peak beside it. */
+  const NX = 10, NY = 8, BINS = 24, BIN = 100, CX = 24, CY = 18;
+  let snow = null, depth = null, snowIn = 0;
+  async function loadSnow() {
+    const lat = [], lon = [];
+    for (let i = 0; i < NY; i++) for (let j = 0; j < NX; j++) {
+      lat.push((south + (i + .5) / NY * (north - south)).toFixed(3));
+      lon.push((west + (j + .5) / NX * (east - west)).toFixed(3));
+    }
+    const res = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}` +
+      `&elevation=${lat.map(() => 'nan')}&current=snow_depth`, { signal: AbortSignal.timeout(8000) });
+    if (!res.ok) throw 0;
+    const pts = (await res.json()).filter(p => Number.isFinite(p.elevation) && Number.isFinite(p.current?.snow_depth))
+      .map(p => { const [x, y] = toGrid([p.longitude, p.latitude]); return [x, y, p.elevation, p.current.snow_depth * 100]; });
+    if (pts.length < 20) throw 0;
+
+    // A small table of depth by place and height, then read smoothly for every map cell.
+    const km = (W - 1) / 74, t = new Float32Array(CX * CY * BINS);
+    for (let y = 0; y < CY; y++) for (let x = 0; x < CX; x++) for (let b = 0; b < BINS; b++) {
+      const gx = x / (CX - 1) * (W - 1), gy = y / (CY - 1) * (H - 1);
+      let sum = 0, all = 0;
+      for (const [px, py, pz, d] of pts) {
+        const far = Math.hypot(px - gx, py - gy) / km / 9, up = (pz - b * BIN) / 220;
+        const w = Math.exp(-far * far / 2) * Math.exp(-up * up / 2) + 1e-12 * Math.exp(-Math.abs(up));
+        sum += w * d; all += w;
+      }
+      t[(y * CX + x) * BINS + b] = sum / all;
+    }
+    depth = new Float32Array(W * H);
+    const c = document.createElement('canvas'); c.width = W; c.height = H;
+    const g = c.getContext('2d'), im = g.createImageData(W, H);
+    let any = false;
+    for (let i = 0; i < H; i++) for (let j = 0; j < W; j++) {
+      const k = i * W + j, fx = j / (W - 1) * (CX - 1), fy = i / (H - 1) * (CY - 1), fb = Math.max(0, Math.min(BINS - 1.001, z[k] / BIN));
+      const x = Math.min(CX - 2, fx | 0), y = Math.min(CY - 2, fy | 0), b = fb | 0, u = fx - x, v = fy - y, w = fb - b;
+      const at = (yy, xx) => { const o = (yy * CX + xx) * BINS + b; return t[o] * (1 - w) + t[o + 1] * w; };
+      const d = (at(y, x) * (1 - u) + at(y, x + 1) * u) * (1 - v) + (at(y + 1, x) * (1 - u) + at(y + 1, x + 1) * u) * v;
+      depth[k] = d;
+      const e = Math.max(0, Math.min(1, (d - .8) / 4)), cover = e * e * (3 - 2 * e);
+      if (cover > .3) any = true;
+      // Snow is white; bare ground turns a shade darker so the white can be seen.
+      const m = 1 - cover;
+      im.data.set([255 - 239 * m, 255 - 218 * m, 255 - 210 * m, 255 * (cover + m * .17)], k * 4);
+    }
+    g.putImageData(im, 0, 0);
+    if (any) snow = c;
+    return any;
+  }
+
   let shade, levels;
   function layout() {
     const r = hero.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 2);
@@ -130,7 +184,12 @@
     const g = base.getContext('2d');
     g.setTransform(view.dpr, 0, 0, view.dpr, 0, 0);
     g.clearRect(0, 0, view.w, view.h);
-    g.globalAlpha = fade; g.imageSmoothingQuality = 'high';
+    g.imageSmoothingQuality = 'high';
+    if (snow && snowIn) {
+      g.globalAlpha = snowIn;
+      g.drawImage(snow, view.x, view.y, (W - 1) * view.s, (H - 1) * view.s);
+    }
+    g.globalAlpha = fade;
     g.drawImage(shade, view.x, view.y, (W - 1) * view.s, (H - 1) * view.s);
     g.globalAlpha = 1; g.lineJoin = g.lineCap = 'round';
     for (const [L, path] of levels) {
@@ -154,35 +213,52 @@
     if (mark) { g.lineWidth = 1.5; g.beginPath(); g.arc(x, y, 7, 0, 7); g.stroke(); }
     outH.textContent = Math.round(m).toLocaleString('en-US') + ' m';
     outP.textContent = `${lat.toFixed(3)}° N, ${lon.toFixed(3)}° E`;
+    if (mark && depth) {
+      const d = depth[k];
+      note.textContent = d < 1 ? 'No snow here right now.' : `About ${d < 10 ? Math.round(d) : Math.round(d / 5) * 5} cm of snow here right now.`;
+    }
   }
   function home() {
+    note.innerHTML = (snow ? 'Live snow. ' : '') + hint;
     const [gx, gy] = toGrid(PALANKA);
     read(view.x + gx * view.s, view.y + gy * view.s, false);
   }
   function reveal() {
-    if (still.matches || revealed) { paint(9e3, 1); home(); revealed = true; return; }
+    if (still.matches || revealed) { paint(9e3, 1); home(); revealed = true; done(); return; }
     revealed = true;
     const lo = levels[0][0], hi = levels[levels.length - 1][0], t0 = performance.now(), T = 1500;
     (function tick(now) {
       const t = Math.min(1, Math.max(0, now - t0) / T), e = 1 - Math.pow(1 - t, 3);
       paint(lo + (hi - lo) * e, e);
-      t < 1 ? requestAnimationFrame(tick) : home();
+      t < 1 ? requestAnimationFrame(tick) : (home(), done());
+    })(t0);
+  }
+  let done; const drawn = new Promise(ok => done = ok);
+  function snowfall() {
+    if (still.matches) { snowIn = 1; paint(9e3, 1); home(); return; }
+    const t0 = performance.now();
+    (function tick(now) {
+      snowIn = 1 - Math.pow(1 - Math.min(1, Math.max(0, now - t0) / 1100), 3);
+      paint(9e3, 1);
+      snowIn < 1 ? requestAnimationFrame(tick) : pointed || home();
     })(t0);
   }
 
   fetch('assets/terrain.bin').then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); }).then(buf => {
     decode(buf); shade = relief(); layout(); reveal();
     hero.classList.add('mapped');
+    // No connection or no snow: the map simply stays as it is.
+    loadSnow().then(async any => { await drawn; if (any) snowfall(); }).catch(() => {});
     const move = e => {
       const r = hero.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
-      cancelAnimationFrame(frame);
+      pointed = true; cancelAnimationFrame(frame);
       frame = requestAnimationFrame(() => read(x, y, true));
     };
     hero.addEventListener('pointermove', move);
     hero.addEventListener('pointerdown', move);
     hero.addEventListener('pointerleave', e => {
       if (e.pointerType !== 'mouse') return;
-      cancelAnimationFrame(frame); frame = requestAnimationFrame(home);
+      pointed = false; cancelAnimationFrame(frame); frame = requestAnimationFrame(home);
     });
     let wait, width = innerWidth;
     addEventListener('resize', () => {

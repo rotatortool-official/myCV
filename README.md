@@ -4,5 +4,5 @@ Live at https://rotatortool.com/myCV/ (GitHub Pages, no build step).
 
 - `index.html`: all the text
 - `assets/style.css`: the look, phone layout and the two-page A4 print version. Orange is for buttons only.
-- `assets/map.js`: draws the hero map in the browser from `assets/terrain.bin`
+- `assets/map.js`: draws the hero map in the browser from `assets/terrain.bin`, with live snow from Open-Meteo (free, no key). No answer or no snow: the plain map stays.
 - `assets/build-terrain.py`: makes `terrain.bin` from open elevation tiles: `python assets/build-terrain.py assets/terrain.bin <cache folder>`
