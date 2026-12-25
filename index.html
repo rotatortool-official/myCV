@@ -20,6 +20,7 @@
 <link rel="preload" href="assets/archivo-display.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/style.css">
 <script src="assets/map.js" defer></script>
+<script src="assets/revolver.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#work">Skip to the work</a>
@@ -71,11 +72,51 @@
       <div class="words">
         <h2 id="rot-h">Rotator</h2>
         <p class="lead">A free market tracker that scores about 250 coins and tokenized stocks every 15 minutes, shows where money is moving, and warns people about delistings and token unlocks before they hit.</p>
+      </div>
+      <div class="words">
         <p class="stack">JavaScript without a framework, PostgreSQL and TypeScript functions on Supabase, GitHub Actions, Cloudflare Workers</p>
         <div class="actions"><a class="btn" href="https://rotatortool.com/" target="_blank" rel="noopener">Open Rotator</a></div>
         <p class="links"><a href="https://rotatortool.com/track-record.html" target="_blank" rel="noopener">Public track record</a><a href="https://github.com/rotatortool-official/rotatortool-official.github.io" target="_blank" rel="noopener">Source on GitHub</a></p>
       </div>
-      <div class="shot"><img src="assets/rotator-board.webp" width="1800" height="1125" loading="lazy" alt="Rotator's Money flows screen, showing money coming in and going out of crypto this week"></div>
+    </div>
+
+    <div class="deck">
+      <div class="drum" role="tablist" aria-label="Rotator screens" hidden>
+        <button type="button" role="tab" id="t-tour" aria-controls="s-tour">The tour</button>
+        <button type="button" role="tab" id="t-today" aria-controls="s-today">Today</button>
+        <button type="button" role="tab" id="t-flows" aria-controls="s-flows">Money flows</button>
+        <button type="button" role="tab" id="t-coins" aria-controls="s-coins">Coins</button>
+        <button type="button" role="tab" id="t-deriv" aria-controls="s-deriv">Derivatives</button>
+        <button type="button" role="tab" id="t-record" aria-controls="s-record">Track record</button>
+      </div>
+      <div class="stage">
+        <figure role="tabpanel" id="s-tour" aria-labelledby="t-tour">
+          <div class="film">
+            <a href="https://youtu.be/shfXFBE--zI" target="_blank" rel="noopener"><img src="assets/tour.webp" width="1400" height="788" loading="lazy" alt=""><span class="btn"><svg viewBox="0 0 12 14" width="12" height="14" aria-hidden="true"><path d="M0 0l12 7-12 7z" fill="currentColor"/></svg>Play the 1-minute tour</span></a>
+          </div>
+          <figcaption>Rotator in one minute, with my own music.</figcaption>
+        </figure>
+        <figure role="tabpanel" id="s-today" aria-labelledby="t-today" hidden>
+          <picture><source media="(max-width: 599px)" srcset="assets/r-today-phone.webp" width="780" height="1040"><img src="assets/r-today.webp" width="1700" height="956" loading="lazy" alt="Rotator’s Today screen: Bitcoin, market mood and the biggest moves of the day"></picture>
+          <figcaption>The whole market in one look, rewritten in plain words through the day.</figcaption>
+        </figure>
+        <figure role="tabpanel" id="s-flows" aria-labelledby="t-flows" hidden>
+          <picture><source media="(max-width: 599px)" srcset="assets/r-flows-phone.webp" width="780" height="1040"><img src="assets/r-flows.webp" width="1700" height="956" loading="lazy" alt="Rotator’s Money flows screen: money coming in and going out of crypto this week"></picture>
+          <figcaption>Where money comes in and where it leaves: Bitcoin funds, stablecoins and token unlocks.</figcaption>
+        </figure>
+        <figure role="tabpanel" id="s-coins" aria-labelledby="t-coins" hidden>
+          <picture><source media="(max-width: 599px)" srcset="assets/r-coins-phone.webp" width="780" height="1040"><img src="assets/r-coins.webp" width="1700" height="956" loading="lazy" alt="Rotator’s Coins screen: strongest and weakest coins and possible turns"></picture>
+          <figcaption>Every tracked coin with its score, and the ones that may be turning.</figcaption>
+        </figure>
+        <figure role="tabpanel" id="s-deriv" aria-labelledby="t-deriv" hidden>
+          <picture><source media="(max-width: 599px)" srcset="assets/r-deriv-phone.webp" width="780" height="1040"><img src="assets/r-deriv.webp" width="1700" height="956" loading="lazy" alt="Rotator’s Derivatives screen: a map of forced futures closings by coin"></picture>
+          <figcaption>Futures bets that Binance closed by force, coin by coin.</figcaption>
+        </figure>
+        <figure role="tabpanel" id="s-record" aria-labelledby="t-record" hidden>
+          <picture><source media="(max-width: 599px)" srcset="assets/r-record-phone.webp" width="780" height="1040"><img src="assets/r-record.webp" width="1700" height="956" loading="lazy" alt="Rotator’s Track record page: how many graded calls beat the average coin"></picture>
+          <figcaption>Every call graded after 30 days. Early numbers, until the test ends in March 2027.</figcaption>
+        </figure>
+      </div>
     </div>
 
     <ol class="pipe" aria-label="How data moves through Rotator">
