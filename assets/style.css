@@ -207,7 +207,7 @@ a:hover { text-decoration-thickness: 3px; }
   .pipe li:not(:last-child)::after { left: 11px; right: 0; top: 11px; bottom: auto; width: auto; height: 1px; }
   .rules { grid-template-columns: repeat(3, 1fr); }
   .ember-head { grid-template-columns: 1fr 1fr; }
-  .ember-shots { grid-template-columns: 1.74fr 1.7fr; }
+  .ember-shots { grid-template-columns: 1.789fr 2.105fr; }
   .rows.mods > li { grid-template-columns: 3fr 6fr 2.4fr; }
   .rows.mods .num { text-align: right; }
   .rows.jobs > li { grid-template-columns: 2fr 4fr 6fr; }
