@@ -126,6 +126,7 @@ a:hover { text-decoration-thickness: 3px; }
 .rows { margin-top: clamp(28px, 4vw, 52px); border-top: 1.5px solid var(--ink); }
 .rows > li { display: grid; gap: 8px 32px; padding: 24px 0; border-bottom: 1px solid var(--line); }
 .rows .num { font-weight: 680; }
+.rows .num span { display: block; font-weight: 400; font-size: .95rem; color: var(--ink-2); }
 .note { margin-top: 16px; font-size: .92rem; color: var(--ink-2); }
 
 /* ---- more builds ---- */
@@ -238,6 +239,7 @@ a:hover { text-decoration-thickness: 3px; }
   .rows > li { padding: 5pt 0; break-inside: avoid; }
   .rows.mods > li { grid-template-columns: 38mm 1fr 27mm; gap: 0 5mm; }
   .rows.mods .num { text-align: right; }
+  .rows .num span { font-size: 8.4pt; color: #333; }
   .rows .links { margin-top: 1pt; }
   .rows.jobs > li { grid-template-columns: 34mm 56mm 1fr; gap: 0 4mm; }
   .build, .build.book { background: none; padding: 7pt 0 0; break-inside: avoid; }
