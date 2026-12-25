@@ -1,488 +1,245 @@
 <!DOCTYPE html>
-<!-- saved from url=(0061)file:///C:/Users/Daniel/Desktop/cv/daniel-stoilkovski-cv.html -->
-<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-  
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Daniel Stoilkovski - Professional Portfolio</title>
-  <style>
-    /* ----- TOKENS -----
-       Two families with one job each: the serif carries names and headings,
-       the system sans carries everything meant to be read in quantity. Small
-       serif text on a dark ground goes thin and hard to read, which is what
-       the whole page used to be set in. */
-    :root {
-      --bg-a:#0f172a; --bg-b:#1e293b;
-      --ink:#e2e8f0; --ink-soft:#cbd5e1; --ink-mute:#94a3b8; --ink-bright:#f1f5f9;
-      --accent:#60a5fa; --accent-deep:#3b82f6; --accent-cyan:#06b6d4;
-      --line:rgba(148,163,184,0.2);
-
-      --font-display:'Georgia','Garamond',serif;
-      --font-body:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
-
-      /* One scale, fluid, so the steps between levels stay visible at any width. */
-      --fs-hero:clamp(2.25rem, 7vw, 3.75rem);
-      --fs-section:clamp(1.65rem, 4vw, 2.25rem);
-      --fs-card:clamp(1.2rem, 2.4vw, 1.4rem);
-      --fs-role:clamp(1.05rem, 2.2vw, 1.2rem);
-      --fs-body:1rem;
-      --fs-meta:0.875rem;
-    }
-
-    * { margin:0; padding:0; box-sizing:border-box; }
-    html, body { height:100%; }
-    body {
-      font-family:var(--font-body);
-      font-size:var(--fs-body);
-      line-height:1.65;
-      background:linear-gradient(135deg, var(--bg-a) 0%, var(--bg-b) 100%);
-      color:var(--ink);
-      -webkit-font-smoothing:antialiased;
-    }
-    #app-root { height:100%; width:100%; display:flex; flex-direction:column; overflow-y:auto; position:relative; }
-    #app-root > * { position:relative; z-index:1; }
-    a { color:var(--accent); text-decoration:none; }
-    a:hover { text-decoration:underline; }
-
-    /* The preflight below resets h1-h6 to inherit, so every heading level has
-       to be restated here or the page renders job titles at body size. */
-
-    /* ----- HERO ----- */
-    .hero-section {
-      display:flex; align-items:center; justify-content:center; text-align:center;
-      padding:clamp(56px, 9vw, 96px) 20px;
-      background:linear-gradient(135deg, rgba(15,23,42,0.9) 0%, rgba(30,41,59,0.9) 100%);
-      border-bottom:1px solid var(--line);
-    }
-    /* The source is a square crop, so the circle only ever clips corners. */
-    .portrait {
-      width:clamp(140px, 22vw, 200px); height:clamp(140px, 22vw, 200px);
-      border-radius:50%; object-fit:cover;
-      border:3px solid rgba(96,165,250,0.45);
-      box-shadow:0 12px 28px rgba(0,0,0,0.45);
-    }
-    #hero-title {
-      font-family:var(--font-display);
-      font-size:var(--fs-hero); font-weight:700; line-height:1.05; margin-bottom:18px;
-      background:linear-gradient(135deg, var(--accent-deep) 0%, var(--accent) 100%);
-      -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;
-      letter-spacing:-1px;
-    }
-    #hero-subtitle {
-      font-size:clamp(1rem, 2.3vw, 1.15rem); color:var(--ink-soft);
-      max-width:44ch; margin:0 auto;
-    }
-
-    /* ----- SECTIONS ----- */
-    .section { padding:clamp(48px, 7vw, 80px) 20px; max-width:1200px; margin:0 auto; width:100%; }
-    .section-title {
-      font-family:var(--font-display);
-      font-size:var(--fs-section); font-weight:700; line-height:1.15;
-      margin-bottom:clamp(32px, 5vw, 50px); color:var(--ink-bright);
-      position:relative; display:inline-block;
-    }
-    .section-title::after {
-      content:''; position:absolute; bottom:-10px; left:0; width:60px; height:3px;
-      background:linear-gradient(90deg, var(--accent-deep) 0%, var(--accent-cyan) 100%);
-    }
-    /* The portrait comes first in the markup so a phone shows the face above
-       the paragraph. On a wide screen it is placed into the second column,
-       which also fills the strip of dead space this section used to leave. */
-    .about-row { display:grid; gap:clamp(22px, 4vw, 48px); align-items:start; justify-items:start; }
-    .about-text {
-      font-size:clamp(1rem, 2.2vw, 1.1rem); line-height:1.8;
-      color:var(--ink-soft); max-width:68ch;
-    }
-    @media (min-width:860px) {
-      /* auto columns rather than 1fr, so the portrait sits beside the
-         paragraph instead of drifting to the far edge of the section. */
-      .about-row { grid-template-columns:auto auto; justify-content:start; align-items:center; }
-      .about-row .portrait { grid-column:2; grid-row:1; }
-      .about-row .about-text { grid-column:1; grid-row:1; }
-    }
-
-    /* ----- EXPERIENCE & EDUCATION ----- */
-    .timeline { max-width:900px; }
-    .education-item {
-      background:linear-gradient(135deg, rgba(30,41,59,0.6) 0%, rgba(15,23,42,0.6) 100%);
-      border-left:3px solid var(--accent-deep);
-      padding:clamp(20px, 3vw, 26px) clamp(20px, 3vw, 30px);
-      margin-bottom:18px; border-radius:8px;
-    }
-    .education-item:last-child { margin-bottom:0; }
-    .education-item h3 {
-      font-family:var(--font-display);
-      font-size:var(--fs-role); font-weight:700; color:var(--ink-bright); line-height:1.3;
-    }
-    .role-org { color:var(--ink-soft); margin-top:2px; }
-    .role-dates {
-      margin-top:8px; font-size:var(--fs-meta); color:var(--ink-mute);
-      letter-spacing:0.4px;
-    }
-    .role-detail { margin-top:12px; color:var(--ink-soft); }
-
-    /* ----- PROJECTS ----- */
-    /* min() keeps the column from demanding 480px on a 375px phone, which is
-       what used to slice the right edge off every card with no way to scroll
-       to the missing words. */
-    .project-grid {
-      display:grid; gap:30px; max-width:1200px; margin:0 auto;
-      grid-template-columns:repeat(auto-fit, minmax(min(480px, 100%), 1fr));
-    }
-    .project-card {
-      background:linear-gradient(135deg, rgba(30,41,59,0.6) 0%, rgba(15,23,42,0.6) 100%);
-      border:1px solid var(--line); padding:clamp(24px, 4vw, 40px); border-radius:12px;
-      backdrop-filter:blur(10px); transition:border-color .3s ease, transform .3s ease;
-      text-align:center; display:flex; flex-direction:column;
-    }
-    .project-card:hover { border-color:rgba(59,130,246,0.5); transform:translateY(-8px); }
-    .project-card h3 {
-      font-family:var(--font-display);
-      font-size:var(--fs-card); font-weight:700; color:var(--ink-bright); line-height:1.25;
-    }
-    .card-icon { font-size:clamp(2.25rem, 5vw, 3rem); line-height:1; margin-bottom:14px; }
-    .card-year {
-      display:block; margin-top:6px;
-      font-size:0.75rem; letter-spacing:1.4px; text-transform:uppercase; color:var(--ink-mute);
-    }
-    /* The card is a flex column, which stretches its children full width, so
-       inline-block alone leaves the pill and the QR panel spanning the card. */
-    .card-tag {
-      align-self:center; margin-top:12px; padding:4px 12px;
-      border:1px solid rgba(96,165,250,0.4); border-radius:999px;
-      font-size:0.72rem; letter-spacing:1.2px; text-transform:uppercase; color:var(--accent);
-    }
-    /* Descriptions run four to six lines. Centred, the eye has to hunt for the
-       start of every one, so only the headings stay centred. */
-    .card-desc { margin:18px 0; color:var(--ink-soft); text-align:left; }
-    .card-links { font-size:var(--fs-meta); color:var(--ink-mute); }
-    .card-links a { white-space:nowrap; }
-    .project-card img {
-      width:100%; max-height:420px; object-fit:contain; border-radius:8px;
-      margin-top:20px; box-shadow:0 10px 15px -3px rgb(0 0 0 / 0.3);
-    }
-    .qr-panel {
-      align-self:center; margin-top:20px; padding:14px;
-      background:#fff; border-radius:12px; line-height:0;
-    }
-    .qr-panel img { width:150px; height:150px; margin:0; box-shadow:none; border-radius:0; }
-    .qr-caption {
-      margin-top:10px; font-size:0.78rem; letter-spacing:1.2px;
-      text-transform:uppercase; color:var(--ink-mute);
-    }
-
-    /* ----- BEYOND WORK -----
-       Lighter than the project cards on purpose: these are asides, and giving
-       them the same weight as published work would flatten the difference. */
-    .interests {
-      display:grid; gap:clamp(20px, 3vw, 32px);
-      grid-template-columns:repeat(auto-fit, minmax(min(260px, 100%), 1fr));
-      max-width:1000px;
-    }
-    .interest { border-left:2px solid var(--line); padding-left:18px; }
-    .interest-icon { font-size:1.5rem; line-height:1; }
-    .interest h3 {
-      font-family:var(--font-display);
-      font-size:1.05rem; font-weight:700; color:var(--ink-bright); margin-top:8px;
-    }
-    .interest p { margin-top:6px; color:var(--ink-soft); font-size:var(--fs-meta); }
-
-    /* ----- CONTACT ----- */
-    .contact-section {
-      background:linear-gradient(135deg, rgba(59,130,246,0.1) 0%, rgba(6,182,212,0.1) 100%);
-      border:1px solid rgba(59,130,246,0.3); padding:clamp(32px, 5vw, 60px);
-      border-radius:16px; text-align:center;
-    }
-    .contact-info {
-      display:flex; justify-content:center; gap:clamp(28px, 5vw, 60px);
-      margin-top:8px; flex-wrap:wrap;
-    }
-    .contact-item { display:flex; flex-direction:column; align-items:center; gap:10px; font-size:var(--fs-meta); }
-    .contact-item svg { color:var(--accent); }
-
-    @media (prefers-reduced-motion: reduce) {
-      .project-card { transition:none; }
-      .project-card:hover { transform:none; }
-    }
-  </style>
-<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}</style></head>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daniel Stoilkovski: geography teacher and software developer</title>
+<meta name="description" content="Daniel Stoilkovski teaches geography and builds software in Kriva Palanka, North Macedonia. Rotator, the Emberskald mods for Valheim, and a Bitcoin memoir.">
+<link rel="canonical" href="https://rotatortool.com/myCV/">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Daniel Stoilkovski">
+<meta property="og:description" content="I teach geography and build software. When I need something that doesn't exist, I make it, publish it and keep it running.">
+<meta property="og:url" content="https://rotatortool.com/myCV/">
+<meta property="og:image" content="https://rotatortool.com/myCV/assets/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#e6ecee">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/archivo-text.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/archivo-display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/map.js" defer></script>
+</head>
 <body>
-  <div id="app-root">
-    <!-- HERO -->
-    <section class="hero-section">
-      <div class="hero-content">
-        <h1 id="hero-title">Daniel Stoilkovski</h1>
-        <p id="hero-subtitle">Geography teacher and self-taught developer. I build the things I need, then publish them.</p>
-      </div>
-    </section>
+<a class="skip" href="#work">Skip to the work</a>
 
-    <!-- ABOUT -->
-    <section class="section">
-      <h2 class="section-title">About Me</h2>
-      <div class="about-row">
-        <img class="portrait" src="./Daniel Stoilkovski - Professional Portfolio_files/portrait.jpg" alt="Daniel Stoilkovski" width="480" height="480">
-        <p class="about-text">
-          Versatile professional with six years of sales experience at Neptun Makedonija and current Geography Teacher at Ilinden Elementary School. Has also worked remotely for a US company, handling customer support and crowdfunding fulfilment for buyers worldwide.
-          Full-stack web developer who has shipped two live applications from scratch: a crypto asset tracker and rotator, and a QR-code restaurant menu built for real table service. Published author of a memoir on a decade in Bitcoin, and of three Valheim mods on Nexus Mods and Thunderstore: a music mod carrying an original score, a races mod and a talents mod, with an interactive build-planner website generated from the mods' own code. A pantry and shopping-list app is in active development. Passionate about combining technical excellence, education, and real-world impact.
-        </p>
-      </div>
-    </section>
+<header class="hero">
+  <canvas id="map" aria-hidden="true"></canvas>
+  <canvas id="map-live" aria-hidden="true"></canvas>
+  <div class="pin" id="pin-palanka" aria-hidden="true" hidden><i></i><span>Kriva Palanka</span></div>
+  <div class="pin" id="pin-ruen" aria-hidden="true" hidden><i></i><span>Ruen 2,252 m</span></div>
 
-    <!-- EXPERIENCE -->
-    <section class="section">
-      <h2 class="section-title">Professional Experience</h2>
-      <div class="timeline">
-        <div class="education-item">
-          <h3>Geography Teacher</h3>
-          <p class="role-org">Ilinden Elementary School, Kriva Palanka</p>
-          <p class="role-dates">Sep 2024 - Present</p>
-          <p class="role-detail">On-site role in Northeastern Region, North Macedonia. Integrating modern AI tools into teaching practice.</p>
-        </div>
-        <div class="education-item">
-          <h3>Career Break</h3>
-          <p class="role-org">Kriva Palanka, North Macedonia</p>
-          <p class="role-dates">Apr 2023 - Aug 2024</p>
-          <p class="role-detail">Rebuilt the family home with a new roof and external facade insulation, sourcing materials and scheduling their delivery around the build, and renovated two rooms of the village house. Took the time deliberately, to settle on a direction, and chose teaching for the balance it offers.</p>
-        </div>
-        <div class="education-item">
-          <h3>Remote Customer Support &amp; Fulfilment</h3>
-          <p class="role-org">Consumer products company, California, USA</p>
-          <p class="role-dates">Nov 2022 - Mar 2023</p>
-          <p class="role-detail">Worked remotely from North Macedonia, answering complaints and product questions in English for customers worldwide. Ran crowdfunding fulfilment through BackerKit, importing orders and rewards from Kickstarter and Indiegogo campaigns, with tickets in Freshdesk and despatch through ShipRush. Chose packaging for unfamiliar combinations of items from their dimensions alone, to keep shipping costs down, coordinating with warehouse staff on every order.</p>
-        </div>
-        <div class="education-item">
-          <h3>Seasonal Agricultural Worker</h3>
-          <p class="role-org">Hesketh Bank, Lancashire, United Kingdom</p>
-          <p class="role-dates">Apr 2022 - Oct 2022</p>
-          <p class="role-detail">Full strawberry cycle across glasshouse and open field: planting, pruning, laying drip irrigation, and picking. Cut lettuce in the fields and worked the packhouse, where throughput and accuracy set the pace. Labelled strawberry boxes for despatch to Morrisons supermarkets.</p>
-        </div>
-        <div class="education-item">
-          <h3>Consumer Electronics Salesman</h3>
-          <p class="role-org">Neptun Makedonija</p>
-          <p class="role-dates">Jul 2016 - 2022</p>
-          <p class="role-detail">Six years of continuous sales experience building customer relationships and driving retail sales.</p>
-        </div>
-        <div class="education-item">
-          <h3>Drilling Apprentice</h3>
-          <p class="role-org">GEING Krebs und Kiefer International &amp; others Ltd, Skopje</p>
-          <p class="role-dates">Sep 2014 - Sep 2015</p>
-          <p class="role-detail">Geology research drilling in coal excavation and mudslide analysis. Hands-on field operations with strong safety focus.</p>
-        </div>
-        <div class="education-item">
-          <h3>Precision Carpenter</h3>
-          <p class="role-org">Interpal, Kriva Palanka</p>
-          <p class="role-dates">Sep 2013 - Jan 2014</p>
-          <p class="role-detail">Detail-oriented furniture production and quality craftsmanship.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- NOTABLE PROJECTS -->
-    <section class="section">
-      <h2 class="section-title">Notable Projects</h2>
-      <div class="project-grid">
-        
-        <!-- Rotator Tool -->
-        <div class="project-card">
-          <div class="card-icon">⚙️</div>
-          <h3>Rotator Tool</h3>
-          <span class="card-year">2026 &ndash; Present</span>
-          <p class="card-desc">Full-featured Crypto Asset Tracker &amp; Rotator web application built from scratch. Real-time Portfolio Signal, Rotation Opportunities, High Momentum scanner, Performance Leaderboard, and advanced Swap Calculator.</p>
-          <p class="card-links">
-            <a href="https://rotatortool-official.github.io/" target="_blank" rel="noopener">Live app</a>
-            &nbsp;&bull;&nbsp;
-            <a href="https://github.com/rotatortool-official/rotatortool-official.github.io" target="_blank" rel="noopener">Source on GitHub</a>
-          </p>
-
-          <img src="./Daniel Stoilkovski - Professional Portfolio_files/rotator-tool-screenshot.png" alt="Rotator Tool dashboard">
-        </div>
-
-        <!-- You, Me and BTC -->
-        <div class="project-card">
-          <div class="card-icon">📖</div>
-          <h3>You, Me and BTC</h3>
-          <span class="card-year">2025</span>
-          <p class="card-desc">Published memoir on a decade of Bitcoin, subtitled <em>My Wins, Losses, &amp; Lessons from a Decade in Bitcoin</em>. An honest account of the early wins, the costly mistakes, and what living through bull runs and crashes does to a household rather than just a portfolio. Released on Kindle in August 2025, and the lived experience the Rotator Tool was built out of.</p>
-          <p class="card-links">
-            <a href="https://www.amazon.com/dp/B0FNCDF72V" target="_blank" rel="noopener">Read it on Amazon</a>
-          </p>
-
-          <img src="./Daniel Stoilkovski - Professional Portfolio_files/you-me-and-btc-cover.jpg" alt="Cover of You, Me and BTC" style="max-width:240px; margin-inline:auto;">
-        </div>
-
-        <!-- Kafana QR Menu -->
-        <div class="project-card">
-          <div class="card-icon">🍽️</div>
-          <h3>Kafana QR Menu</h3>
-          <span class="card-year">2026</span>
-          <p class="card-desc">Phone-first digital restaurant menu designed for QR-code table service. Nine categories from grilled meats to wine, expandable dish cards with photos and prices, a live order cart, suggested pairings, and a bill splitter for up to twelve guests. Built as a single self-contained page in Macedonian.</p>
-          <p class="card-links">
-            <a href="https://rotatortool-official.github.io/kafana/" target="_blank" rel="noopener">Live demo</a>
-            &nbsp;&bull;&nbsp;
-            <a href="https://github.com/rotatortool-official/kafana" target="_blank" rel="noopener">Source on GitHub</a>
-          </p>
-
-          <a class="qr-panel" href="https://rotatortool-official.github.io/kafana/" target="_blank" rel="noopener">
-            <img src="./Daniel Stoilkovski - Professional Portfolio_files/kafana-menu-qr.svg" alt="QR code linking to the Kafana menu">
-          </a>
-          <p class="qr-caption">Scan to open the menu</p>
-        </div>
-
-
-        <!-- Pantry Cauldron (in development) -->
-        <div class="project-card">
-          <div class="card-icon">🪄</div>
-          <h3>Pantry Cauldron</h3>
-          <span class="card-year">2026 &ndash; Present</span>
-          <p class="card-tag">In development</p>
-          <p class="card-desc">Mobile app that keeps track of what is in your pantry, warns you before food spoils, suggests recipes from the ingredients you already have, and turns whatever is missing into a shopping list. Built on React Native and Expo over a Supabase backend, with recipe data from a third-party food API.</p>
-          <p class="card-links">
-            <a href="https://magiccauldron.github.io/Cauldron/" target="_blank" rel="noopener">Live preview</a>
-            &nbsp;&bull;&nbsp;
-            <a href="https://github.com/MagicCauldron/Cauldron" target="_blank" rel="noopener">Source on GitHub</a>
-          </p>
-
-          <img src="./Daniel Stoilkovski - Professional Portfolio_files/pantry-cauldron-wheel.svg" alt="Pantry Cauldron category wheel" style="max-height:320px; box-shadow:none;">
-        </div>
-
-        <!-- Valheim Music Plus -->
-        <div class="project-card">
-          <div class="card-icon">🎵</div>
-          <h3>Valheim Music Plus</h3>
-          <span class="card-year">2026</span>
-          <p class="card-desc">Published music mod for the survival game Valheim, released on Thunderstore under the handle Emberskald. It replaces the game's soundtrack with an original score that follows the player, switching between nine biomes, the home base and boss encounters, with shuffle queues, fade transitions and resumption of the track a zone was left on. Later versions added music for each boss, mining music, and a personal folder that survives updates. Built on the BepInEx modding framework; the score was composed with Suno and players can drop their own audio into the same folders.</p>
-          <p class="card-links">
-            <a href="https://thunderstore.io/c/valheim/p/Emberskald/Valheim_Music_Plus/" target="_blank" rel="noopener">On Thunderstore</a>
-            &nbsp;&bull;&nbsp;
-            <a href="https://www.youtube.com/watch?v=kxI3LRPS9gc" target="_blank" rel="noopener">Hear the full pack</a>
-            &nbsp;&bull;&nbsp;
-            <a href="https://suno.com/playlist/0b436e78-48ac-4346-b1c2-4d373d19d1cf" target="_blank" rel="noopener">Tracks on Suno</a>
-          </p>
-
-          <img src="./Daniel Stoilkovski - Professional Portfolio_files/valheim-music-plus-icon.png" alt="Valheim Music Plus mod artwork" style="max-width:340px; margin-inline:auto; border-radius:12px;">
-        </div>
-
-        <!-- Emberskald Races -->
-        <div class="project-card">
-          <div class="card-icon">🛡️</div>
-          <h3>Emberskald Races</h3>
-          <span class="card-year">2026 &ndash; Present</span>
-          <p class="card-desc">Gameplay mod for Valheim, published on Nexus Mods and Thunderstore. It adds eight original peoples, each with its own racial power, home-biome bonus and team role. Players choose on a custom race picker and can change race later at an in-game altar. Race powers show in multiplayer, with glowing hands for every active power and a rage timer other players can see. Written in C# on BepInEx, Harmony and Jötunn, with settings synced from the server in multiplayer, and released steadily from community bug reports (version 1.4.35, December 2026). Race portraits and page art were made with AI image generation from my own descriptions.</p>
-          <p class="card-links">
-            <a href="https://www.nexusmods.com/valheim/mods/5002" target="_blank" rel="noopener">On Nexus Mods</a>
-            &nbsp;&bull;&nbsp;
-            <a href="https://thunderstore.io/c/valheim/p/Emberskald/Emberskald_Races/" target="_blank" rel="noopener">On Thunderstore</a>
-            &nbsp;&bull;&nbsp;
-            <a href="https://magiccauldron.github.io/emberskald-talents/races.html" target="_blank" rel="noopener">Races website</a>
-          </p>
-
-          <img src="./Daniel Stoilkovski - Professional Portfolio_files/emberskald-races-picker.jpg" alt="Emberskald Races race picker showing the eight peoples">
-        </div>
-
-        <!-- Emberskald Talents -->
-        <div class="project-card">
-          <div class="card-icon">✨</div>
-          <h3>Emberskald Talents</h3>
-          <span class="card-year">2026 &ndash; Present</span>
-          <p class="card-tag">Active development</p>
-          <p class="card-desc">Companion mod to Emberskald Races, published on Nexus Mods and Thunderstore. It adds character levels and, for each of the eight peoples, branching talent trees drawn as constellations on painted scenes, in the shape of each race's weapon. Players plan points, then Apply or Undo them, reset for free, and zoom and drag around the sky; hovering the portrait sums up the whole build. Also adds a Hunting Lodge of trophy bonuses, woodcutting, foraging and farming branches, salvaging and crafting perks, and talent progress kept separately for every race. Built in C# on BepInEx, Harmony and Jötunn, with player feedback gathered on its own Discord server (version 1.2.49, December 2026).</p>
-          <p class="card-links">
-            <a href="https://magiccauldron.github.io/emberskald-talents/" target="_blank" rel="noopener">Talent trees website</a>
-            &nbsp;&bull;&nbsp;
-            <a href="https://www.nexusmods.com/valheim/mods/5016" target="_blank" rel="noopener">On Nexus Mods</a>
-            &nbsp;&bull;&nbsp;
-            <a href="https://thunderstore.io/c/valheim/p/Emberskald/Emberskald_Talents/" target="_blank" rel="noopener">On Thunderstore</a>
-            &nbsp;&bull;&nbsp;
-            <a href="https://discord.gg/S8U4Br8JJ8" target="_blank" rel="noopener">Community on Discord</a>
-          </p>
-
-          <img src="./Daniel Stoilkovski - Professional Portfolio_files/emberskald-talents-constellation.jpg" alt="Emberskald Talents constellation shaped like crossed axes">
-        </div>
-
-        <!-- Emberskald website -->
-        <div class="project-card">
-          <div class="card-icon">🌌</div>
-          <h3>Emberskald Talent Trees &amp; Races Website</h3>
-          <span class="card-year">2026 &ndash; Present</span>
-          <p class="card-desc">Public website where players plan builds for both Emberskald mods without opening the game. Every talent tree is shown on its painted scene with the same rules as in game, plus a "Your build" summary of all bonuses, example builds for early, mid and late game, saved builds, shareable build links and a downloadable build card. A second page explains each race honestly: its numbers, power, home biome and how to play it. The pages are generated by Python scripts that read the mods' own C# code, so they never drift from the game, and they publish themselves with each mod release. Static site on GitHub Pages with a content security policy and cookie-free visit counting.</p>
-          <p class="card-links">
-            <a href="https://magiccauldron.github.io/emberskald-talents/" target="_blank" rel="noopener">Talent trees</a>
-            &nbsp;&bull;&nbsp;
-            <a href="https://magiccauldron.github.io/emberskald-talents/races.html" target="_blank" rel="noopener">Races</a>
-          </p>
-
-          <img src="./Daniel Stoilkovski - Professional Portfolio_files/emberskald-talent-trees-site.jpg" alt="Emberskald talent trees website showing the Dwegir pickaxe and hammer constellation with a talent tooltip">
-        </div>
-
-        <!-- Balkan Lynx -->
-        <div class="project-card">
-          <div class="card-icon">🐆</div>
-          <h3>Balkan Lynx Preservation</h3>
-          <span class="card-year">2010</span>
-          <p class="card-desc">University research project developing conservation strategy for Balkan Lynx (Lynx martinoi). Mapped habitat zones and migration routes using geographic analysis.</p>
-          <p class="card-links">Univerzitet 'Sv. Kiril i Metodij', May to December</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- EDUCATION -->
-    <section class="section">
-      <h2 class="section-title">Education</h2>
-      <div class="timeline">
-        <div class="education-item">
-          <h3>Geography Teacher Education</h3>
-          <p class="role-org">Univerzitet Sv. Kiril i Metodij, Skopje</p>
-          <p class="role-dates">2006 – 2010 • Grade: 8.5/10</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- BEYOND WORK -->
-    <section class="section">
-      <h2 class="section-title">Beyond Work</h2>
-      <div class="interests">
-        <div class="interest">
-          <span class="interest-icon">🐝</span>
-          <h3>Beekeeping</h3>
-          <p>Twenty years of keeping hives. Seasonal work that punishes guesswork and cannot be rushed.</p>
-        </div>
-        <div class="interest">
-          <span class="interest-icon">🎛️</span>
-          <h3>Generative tools</h3>
-          <p>Music, images and video with Suno, Clipchamp and image models, and the prompting it takes to get a usable result. The score on the Valheim mod came out of this.</p>
-        </div>
-        <div class="interest">
-          <span class="interest-icon">🎮</span>
-          <h3>Video games</h3>
-          <p>Which is where the modding started, and why the soundtrack needed writing in the first place.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- CONTACT -->
-    <section class="section">
-      <h2 class="section-title">Get In Touch</h2>
-      <div class="contact-section">
-        <div class="contact-info">
-          <div class="contact-item">
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="mail" class="lucide lucide-mail"><rect width="20" height="16" x="2" y="4" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>
-            <p>daniel.stoilkovski@hotmail.com</p>
-          </div>
-          <div class="contact-item">
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="phone" class="lucide lucide-phone"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
-            <p>+389 75 800 105</p>
-          </div>
-          <div class="contact-item">
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="map-pin" class="lucide lucide-map-pin"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path><circle cx="12" cy="10" r="3"></circle></svg>
-            <p>Kriva Palanka, North Macedonia</p>
-          </div>
-          <div class="contact-item">
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="linkedin" class="lucide lucide-linkedin"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect width="4" height="12" x="2" y="9"></rect><circle cx="4" cy="4" r="2"></circle></svg>
-            <p><a href="https://www.linkedin.com/in/daniel-stoilkovski" target="_blank">linkedin.com/in/daniel-stoilkovski</a></p>
-          </div>
-        </div>
-      </div>
-    </section>
+  <div class="top">
+    <nav aria-label="Page">
+      <a href="#work">Work</a>
+      <a href="#skills">Skills</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="mail" href="mailto:daniel.stoilkovski@hotmail.com">daniel.stoilkovski@hotmail.com</a>
   </div>
 
+  <div class="intro">
+    <h1>Daniel<br> Stoilkovski</h1>
+    <p>I teach geography and build software. When I need something that doesn’t exist, I make it, publish it and keep it running.</p>
+    <p class="print-only">daniel.stoilkovski@hotmail.com, +389 75 800 105, linkedin.com/in/daniel-stoilkovski, rotatortool.com/myCV, Kriva Palanka, North Macedonia</p>
+    <div class="actions">
+      <a class="btn" href="#work">See my work</a>
+      <a class="btn quiet" href="#contact">Contact me</a>
+    </div>
+  </div>
 
-</body></html>
+  <div class="reading" aria-hidden="true">
+    <span id="read-h"></span><span id="read-p"></span>
+    <small><span class="mouse">Move across</span><span class="touch">Touch</span> the map to read the height.</small>
+  </div>
+</header>
+
+<main>
+  <section class="section about" aria-labelledby="about-h">
+    <img src="assets/portrait.webp" width="480" height="480" alt="Daniel Stoilkovski">
+    <div class="words lead">
+      <h2 id="about-h">I learn by building</h2>
+      <p>I teach geography at Ilinden Elementary School in Kriva Palanka, North Macedonia. Before that I sold electronics for six years and handled customer support for a US company from home.</p>
+      <p>I taught myself to build software by making things I wanted to use: a crypto market tracker, three game mods with their own website, a restaurant menu. I also wrote a book about ten years in Bitcoin.</p>
+    </div>
+  </section>
+
+  <section class="section dark rotator" id="work" aria-labelledby="rot-h">
+    <div class="rot-top">
+      <div class="words">
+        <h2 id="rot-h">Rotator</h2>
+        <p class="lead">A free market tracker that scores about 250 coins and tokenized stocks every 15 minutes, shows where money is moving, and warns people about delistings and token unlocks before they hit.</p>
+        <p class="stack">JavaScript without a framework, PostgreSQL and TypeScript functions on Supabase, GitHub Actions, Cloudflare Workers</p>
+        <div class="actions"><a class="btn" href="https://rotatortool.com/" target="_blank" rel="noopener">Open Rotator</a></div>
+        <p class="links"><a href="https://rotatortool.com/track-record.html" target="_blank" rel="noopener">Public track record</a><a href="https://github.com/rotatortool-official/rotatortool-official.github.io" target="_blank" rel="noopener">Source on GitHub</a></p>
+      </div>
+      <div class="shot"><img src="assets/rotator-board.webp" width="1800" height="1125" loading="lazy" alt="Rotator's Money flows screen, showing money coming in and going out of crypto this week"></div>
+    </div>
+
+    <ol class="pipe" aria-label="How data moves through Rotator">
+      <li><strong>Collect</strong><span>Scheduled jobs read Binance, CoinGecko, DefiLlama and SEC filings.</span></li>
+      <li><strong>Store</strong><span>Raw facts go into PostgreSQL. A missing value stays missing, never zero.</span></li>
+      <li><strong>Score</strong><span>One engine does all the scoring, so every page shows the same number.</span></li>
+      <li><strong>Watch</strong><span>Health checks message me when a feed goes stale or a job fails.</span></li>
+      <li><strong>Publish</strong><span>The site, Telegram alerts, a free API and a page for every coin.</span></li>
+    </ol>
+
+    <div class="rules">
+      <p><b>Tested in public.</b> Every call is saved on its day, graded 30 days later against the average coin, and kept, right or wrong.</p>
+      <p><b>Frozen during the test.</b> The scoring stays as it is until the one-year test ends in March 2027.</p>
+      <p><b>Ideas have to earn it.</b> A new signal is checked on past data first. The ones that failed stayed out of the score.</p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="emb-h">
+    <div class="ember-head">
+      <h2 id="emb-h">Emberskald: three game mods and their website</h2>
+      <p class="lead">Python scripts read the mods’ own C# code and generate the website from it, so the numbers players see online are the numbers in the game. Each release publishes the site again.</p>
+    </div>
+    <div class="ember-shots">
+      <img src="assets/talent-tree.webp" width="1800" height="1000" loading="lazy" alt="A talent tree on the Emberskald website: a bow drawn as a constellation over snowy mountains">
+      <img src="assets/races-picker.webp" width="1200" height="659" loading="lazy" alt="The in-game screen for choosing one of eight peoples">
+    </div>
+    <ul class="rows mods">
+      <li>
+        <h3>Emberskald Talents</h3>
+        <div><p>Character levels and branching talent trees for each of the eight peoples, drawn as constellations. Players can undo and reset for free.</p>
+        <p class="links"><a href="https://magiccauldron.github.io/emberskald-talents/" target="_blank" rel="noopener">Plan a build</a><a href="https://www.nexusmods.com/valheim/mods/5016" target="_blank" rel="noopener">Nexus Mods</a><a href="https://thunderstore.io/c/valheim/p/Emberskald/Emberskald_Talents/" target="_blank" rel="noopener">Thunderstore</a><a href="https://discord.gg/S8U4Br8JJ8" target="_blank" rel="noopener">Discord</a></p></div>
+        <p class="num">3,034 downloads</p>
+      </li>
+      <li>
+        <h3>Emberskald Races</h3>
+        <div><p>Eight original peoples, each with a power, a home biome and a role in the team. Works in multiplayer, with settings synced from the server.</p>
+        <p class="links"><a href="https://magiccauldron.github.io/emberskald-talents/races.html" target="_blank" rel="noopener">Meet the races</a><a href="https://www.nexusmods.com/valheim/mods/5002" target="_blank" rel="noopener">Nexus Mods</a><a href="https://thunderstore.io/c/valheim/p/Emberskald/Emberskald_Races/" target="_blank" rel="noopener">Thunderstore</a></p></div>
+        <p class="num">2,771 downloads</p>
+      </li>
+      <li>
+        <h3>Valheim Music Plus</h3>
+        <div><p>A new soundtrack that follows the player through nine biomes, the home base and boss fights. I composed it with Suno.</p>
+        <p class="links"><a href="https://www.youtube.com/watch?v=kxI3LRPS9gc" target="_blank" rel="noopener">Hear it</a><a href="https://suno.com/playlist/0b436e78-48ac-4346-b1c2-4d373d19d1cf" target="_blank" rel="noopener">Suno playlist</a><a href="https://thunderstore.io/c/valheim/p/Emberskald/Valheim_Music_Plus/" target="_blank" rel="noopener">Thunderstore</a></p></div>
+        <p class="num">2,534 downloads</p>
+      </li>
+    </ul>
+    <p class="note">Downloads on Thunderstore, 25 December 2026. Built with C#, BepInEx, Harmony, Jötunn and Python. Race portraits and page art were made with AI image tools from my own descriptions.</p>
+  </section>
+
+  <section class="section next" aria-labelledby="more-h">
+    <h2 id="more-h">Two apps and a book</h2>
+    <div class="more">
+      <article class="build">
+        <img class="pic" src="assets/kafana.webp" width="720" height="1226" loading="lazy" alt="The Kafana menu on a phone, in Macedonian">
+        <div class="words">
+          <h3>Kafana QR Menu</h3>
+          <p>A restaurant menu guests open by scanning a code at the table. Photos and prices, a live order, and a bill splitter for up to twelve people. A working demo in Macedonian.</p>
+          <p class="stack">JavaScript, Supabase</p>
+          <p class="links"><a href="https://rotatortool.com/kafana/" target="_blank" rel="noopener">Open the menu</a><a href="https://github.com/rotatortool-official/kafana" target="_blank" rel="noopener">Source</a></p>
+          <img class="qr" src="assets/kafana-qr.svg" width="104" height="104" loading="lazy" alt="QR code that opens the Kafana menu">
+        </div>
+      </article>
+      <article class="build">
+        <img class="pic" src="assets/pantry.webp" width="720" height="1226" loading="lazy" alt="Pantry Cauldron's wheel of food categories">
+        <div class="words">
+          <h3>Pantry Cauldron</h3>
+          <p>Keeps track of the food at home, warns before it spoils, suggests recipes from what you have and turns the rest into a shopping list. In development.</p>
+          <p class="stack">React Native, Expo, Supabase</p>
+          <p class="links"><a href="https://magiccauldron.github.io/Cauldron/" target="_blank" rel="noopener">Try the preview</a><a href="https://github.com/MagicCauldron/Cauldron" target="_blank" rel="noopener">Source</a></p>
+        </div>
+      </article>
+      <article class="build book">
+        <img class="pic" src="assets/book.webp" width="314" height="500" loading="lazy" alt="Cover of You, Me and BTC">
+        <div class="words">
+          <h3>You, Me and BTC</h3>
+          <p class="lead">My memoir of a decade in Bitcoin: the early wins, the costly mistakes, and what bull runs and crashes do to a household and not just a portfolio. Rotator grew out of those years.</p>
+          <p class="links"><a href="https://www.amazon.com/dp/B0FNCDF72V" target="_blank" rel="noopener">Read it on Amazon Kindle</a></p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section next" id="skills" aria-labelledby="skills-h">
+    <h2 id="skills-h">Skills</h2>
+    <dl class="skills">
+      <div><dt>Front end</dt><dd>HTML, CSS, JavaScript, React Native, Expo</dd></div>
+      <div><dt>Data and back end</dt><dd>PostgreSQL, Supabase, TypeScript functions, scheduled jobs, REST APIs</dd></div>
+      <div><dt>Games and scripting</dt><dd>C#, BepInEx, Harmony, Python</dd></div>
+      <div><dt>Tools</dt><dd>Git, GitHub Actions, Cloudflare, AI coding assistants</dd></div>
+      <div><dt>Work with people</dt><dd>Teaching, sales, customer support in English, order fulfilment</dd></div>
+      <div><dt>Media</dt><dd>Music, image and video production with Suno, Clipchamp and image models</dd></div>
+    </dl>
+  </section>
+
+  <section class="section next" id="experience" aria-labelledby="exp-h">
+    <h2 id="exp-h">Experience and education</h2>
+    <ul class="rows jobs">
+      <li>
+        <p class="when">Sep 2024 – Present</p>
+        <div><h3>Geography Teacher</h3><p class="where">Ilinden Elementary School, Kriva Palanka</p></div>
+        <div class="what"><p>Teaching geography on site and bringing modern AI tools into the classroom.</p></div>
+      </li>
+      <li>
+        <p class="when">Apr 2023 – Aug 2024</p>
+        <div><h3>Career break: home renovation</h3><p class="where">Kriva Palanka</p></div>
+        <div class="what"><p>Rebuilt the family home with a new roof and facade insulation, sourcing materials and planning deliveries around the build. Then chose teaching.</p></div>
+      </li>
+      <li>
+        <p class="when">Nov 2022 – Mar 2023</p>
+        <div><h3>Remote Customer Support and Fulfilment</h3><p class="where">Consumer products company, California, USA</p></div>
+        <div class="what"><ul>
+          <li>Answered complaints and product questions in English for customers worldwide, in Freshdesk.</li>
+          <li>Ran Kickstarter and Indiegogo fulfilment through BackerKit and ShipRush.</li>
+          <li>Chose packaging from item dimensions alone to keep shipping costs down.</li>
+        </ul></div>
+      </li>
+      <li>
+        <p class="when">Apr 2022 – Oct 2022</p>
+        <div><h3>Seasonal Agricultural Worker</h3><p class="where">Hesketh Bank, Lancashire, UK</p></div>
+        <div class="what"><p>Strawberries from planting to picking, lettuce harvest, and packhouse work for Morrisons supermarkets.</p></div>
+      </li>
+      <li>
+        <p class="when">Jul 2016 – 2022</p>
+        <div><h3>Consumer Electronics Salesman</h3><p class="where">Neptun Makedonija</p></div>
+        <div class="what"><p>Six years of retail sales and long-term customer relationships.</p></div>
+      </li>
+      <li>
+        <p class="when">Sep 2014 – Sep 2015</p>
+        <div><h3>Drilling Apprentice</h3><p class="where">GEING Krebs und Kiefer International, Skopje</p></div>
+        <div class="what"><p>Geological research drilling for coal excavation and landslide analysis.</p></div>
+      </li>
+      <li>
+        <p class="when">Sep 2013 – Jan 2014</p>
+        <div><h3>Precision Carpenter</h3><p class="where">Interpal, Kriva Palanka</p></div>
+        <div class="what"><p>Detailed furniture production.</p></div>
+      </li>
+      <li>
+        <p class="when">2006 – 2010</p>
+        <div><h3>Geography Teacher Education</h3><p class="where">Ss. Cyril and Methodius University, Skopje</p></div>
+        <div class="what"><p>Grade 8.5 out of 10. In 2010 I mapped the habitat and migration routes of the Balkan lynx for a conservation research project.</p></div>
+      </li>
+    </ul>
+  </section>
+
+  <section class="section life" aria-label="Beyond work">
+    <div><h3>Twenty years of bees</h3><p>Beekeeping is seasonal work that punishes guesswork and cannot be rushed.</p></div>
+    <div><h3>From player to modder</h3><p>I wanted different music in a game I love. That became the first mod.</p></div>
+    <div><h3>Music and video</h3><p>I make songs, images and videos with generative tools, and redo them until they are usable.</p></div>
+  </section>
+</main>
+
+<footer class="section dark contact" id="contact">
+  <h2>Let’s talk</h2>
+  <div class="actions">
+    <a class="btn" href="mailto:daniel.stoilkovski@hotmail.com">Email me</a>
+    <button class="btn quiet" type="button" onclick="print()">Save this CV as PDF</button>
+  </div>
+  <address>
+    <a href="mailto:daniel.stoilkovski@hotmail.com">daniel.stoilkovski@hotmail.com</a>
+    <a href="tel:+38975800105">+389 75 800 105</a>
+    <a href="https://www.linkedin.com/in/daniel-stoilkovski" target="_blank" rel="noopener">linkedin.com/in/daniel-stoilkovski</a>
+    <span>Kriva Palanka, North Macedonia</span>
+  </address>
+  <p class="credit">The map at the top is drawn in your browser from open elevation data (<a href="https://registry.opendata.aws/terrain-tiles/" target="_blank" rel="noopener">Terrain Tiles</a>, with SRTM and EU-DEM data produced using Copernicus data and information funded by the European Union). Typeface: Archivo.</p>
+</footer>
+</body>
+</html>
