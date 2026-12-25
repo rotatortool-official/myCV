@@ -111,9 +111,15 @@
   /* Snow. Each model point has a depth and the height the model believes it is
      at. A place on the map takes the depth of points that are near it AND at a
      similar height, so a valley never borrows snow from the peak beside it. */
-  const NX = 10, NY = 8, BINS = 24, BIN = 100, CX = 24, CY = 18;
+  const NX = 8, NY = 6, BINS = 24, BIN = 100, CX = 24, CY = 18;
   let snow = null, depth = null, snowIn = 0;
-  async function loadSnow() {
+  // One answer is kept for an hour, so a refresh never asks the weather service again.
+  async function modelPoints() {
+    const KEY = 'snow-1';
+    try {
+      const kept = JSON.parse(localStorage.getItem(KEY));
+      if (kept && Date.now() - kept.at < 36e5) return kept.pts;
+    } catch {}
     const lat = [], lon = [];
     for (let i = 0; i < NY; i++) for (let j = 0; j < NX; j++) {
       lat.push((south + (i + .5) / NY * (north - south)).toFixed(3));
@@ -123,8 +129,13 @@
       `&elevation=${lat.map(() => 'nan')}&current=snow_depth`, { signal: AbortSignal.timeout(8000) });
     if (!res.ok) throw 0;
     const pts = (await res.json()).filter(p => Number.isFinite(p.elevation) && Number.isFinite(p.current?.snow_depth))
-      .map(p => { const [x, y] = toGrid([p.longitude, p.latitude]); return [x, y, p.elevation, p.current.snow_depth * 100]; });
+      .map(p => [p.longitude, p.latitude, p.elevation, p.current.snow_depth * 100]);
     if (pts.length < 20) throw 0;
+    try { localStorage.setItem(KEY, JSON.stringify({ at: Date.now(), pts })); } catch {}
+    return pts;
+  }
+  async function loadSnow() {
+    const pts = (await modelPoints()).map(([lon, lat, h, d]) => [...toGrid([lon, lat]), h, d]);
 
     // A small table of depth by place and height, then read smoothly for every map cell.
     const km = (W - 1) / 74, t = new Float32Array(CX * CY * BINS);
