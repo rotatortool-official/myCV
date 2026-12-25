@@ -46,7 +46,7 @@
     <p>I teach geography and build software. When I need something that doesn’t exist, I make it, publish it and keep it running.</p>
     <p class="print-only">daniel.stoilkovski@hotmail.com, +389 75 800 105, linkedin.com/in/daniel-stoilkovski, rotatortool.com/myCV, Kriva Palanka, North Macedonia</p>
     <div class="actions">
-      <a class="btn" href="#work">See my work</a>
+      <a class="btn" id="see-work" href="#work">See my work</a>
       <a class="btn quiet" href="#contact">Contact me</a>
     </div>
   </div>
@@ -81,13 +81,17 @@
     </div>
 
     <div class="deck">
-      <div class="drum" role="tablist" aria-label="Rotator screens" hidden>
+      <div class="dial" hidden>
+      <button type="button" class="nudge" data-by="-1" aria-label="Previous screen"><svg viewBox="0 0 16 10" width="16" height="10" aria-hidden="true"><path d="M1.5 8.5L8 2l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="drum" role="tablist" aria-label="Rotator screens">
         <button type="button" role="tab" id="t-tour" aria-controls="s-tour">The tour</button>
         <button type="button" role="tab" id="t-today" aria-controls="s-today">Today</button>
         <button type="button" role="tab" id="t-flows" aria-controls="s-flows">Money flows</button>
         <button type="button" role="tab" id="t-coins" aria-controls="s-coins">Coins</button>
         <button type="button" role="tab" id="t-deriv" aria-controls="s-deriv">Derivatives</button>
         <button type="button" role="tab" id="t-record" aria-controls="s-record">Track record</button>
+      </div>
+      <button type="button" class="nudge next" data-by="1" aria-label="Next screen"><svg viewBox="0 0 16 10" width="16" height="10" aria-hidden="true"><path d="M1.5 8.5L8 2l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       </div>
       <div class="stage">
         <figure role="tabpanel" id="s-tour" aria-labelledby="t-tour">

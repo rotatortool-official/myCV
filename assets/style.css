@@ -120,16 +120,23 @@ a:hover { text-decoration-thickness: 3px; }
 .film iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .film .btn { position: absolute; left: 50%; bottom: 7%; transform: translateX(-50%); gap: 12px; white-space: nowrap; }
 .film a:hover .btn { background: var(--signal-hot); border-color: var(--signal-hot); }
+.dial { display: grid; grid-template-columns: 48px minmax(0, 1fr) 48px; align-items: center; background: var(--ink-up); border: 1px solid var(--line-on-ink); border-radius: 6px; }
+.nudge { display: grid; place-items: center; min-height: 48px; padding: 0; border: 0; background: none; color: var(--on-ink); cursor: pointer; border-radius: 6px; transition: background-color .25s; }
+@media (hover: hover) { .nudge:hover { background: var(--line-on-ink); } }
+.nudge svg { transform: rotate(-90deg); } .nudge.next svg { transform: rotate(90deg); }
+.nudge:focus-visible { outline-offset: -5px; }
 .drum {
-  position: relative; height: 58px; overflow: hidden; perspective: 620px; cursor: grab; user-select: none; -webkit-user-select: none; touch-action: pan-y;
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 28%, #000 72%, transparent); mask-image: linear-gradient(90deg, transparent, #000 28%, #000 72%, transparent);
+  position: relative; height: 64px; overflow: hidden; perspective: 620px; cursor: grab; user-select: none; -webkit-user-select: none; touch-action: pan-y;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent); mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
 }
+/* The window that the chosen word stops in. */
+.drum::before { content: ""; position: absolute; left: 50%; top: 8px; width: 158px; height: 48px; margin-left: -79px; border-radius: 4px; background: var(--on-ink); }
 .drum.held { cursor: grabbing; }
 .drum button {
-  position: absolute; left: 50%; top: 4px; height: 50px; padding: 0 6px; border: 0; background: none; color: var(--on-ink-2); cursor: inherit; white-space: nowrap;
-  font: 680 1.22rem/1 "Archivo Wide", "Archivo Text", system-ui, sans-serif; letter-spacing: -.01em; will-change: transform, opacity; transition: color .25s;
+  position: absolute; left: 50%; top: 8px; height: 48px; padding: 0 6px; border: 0; background: none; color: var(--on-ink); cursor: inherit; white-space: nowrap;
+  font: 680 1.2rem/1 "Archivo Wide", "Archivo Text", system-ui, sans-serif; letter-spacing: -.01em; will-change: transform, opacity; transition: color .15s;
 }
-.drum button:hover, .drum button[aria-selected=true] { color: var(--on-ink); }
+.drum button.mid { color: var(--ink); }
 .drum button:focus-visible { outline-offset: -5px; }
 .pipe { margin-top: clamp(56px, 7vw, 100px); display: grid; }
 .pipe li { position: relative; display: grid; align-content: start; gap: 6px; padding: 0 0 30px 30px; }
@@ -186,12 +193,15 @@ a:hover { text-decoration-thickness: 3px; }
 @media (min-width: 860px) {
   .about { grid-template-columns: auto minmax(0, 1fr); }
   .rot-top { grid-template-columns: 7fr 5fr; align-items: end; }
-  .deck.on { grid-template-columns: 236px minmax(0, 1fr); }
+  .deck.on { grid-template-columns: 284px minmax(0, 1fr); align-items: stretch; }
+  .dial { grid-template-columns: 1fr; grid-template-rows: 48px minmax(0, 1fr) 48px; align-items: stretch; margin-bottom: 42px; }
+  .nudge svg { transform: none; } .nudge.next svg { transform: rotate(180deg); }
   .drum {
-    height: 430px; perspective: 560px; touch-action: none;
-    -webkit-mask-image: linear-gradient(transparent, #000 26%, #000 74%, transparent); mask-image: linear-gradient(transparent, #000 26%, #000 74%, transparent);
+    height: auto; min-height: 300px; perspective: 620px; touch-action: none;
+    -webkit-mask-image: linear-gradient(transparent, #000 16%, #000 84%, transparent); mask-image: linear-gradient(transparent, #000 16%, #000 84%, transparent);
   }
-  .drum button { left: 0; top: 50%; height: 52px; margin-top: -26px; padding: 0 8px; font-size: 1.6rem; transform-origin: left center; }
+  .drum::before { left: 12px; right: 12px; top: 50%; width: auto; height: 60px; margin: -30px 0 0; }
+  .drum button { left: 22px; top: 50%; height: 52px; margin-top: -26px; padding: 0 8px; font-size: 1.66rem; transform-origin: left center; }
   .pipe { grid-template-columns: repeat(5, 1fr); }
   .pipe li { padding: 30px 26px 0 0; }
   .pipe li:not(:last-child)::after { left: 11px; right: 0; top: 11px; bottom: auto; width: auto; height: 1px; }
