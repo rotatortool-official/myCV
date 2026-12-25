@@ -143,6 +143,7 @@ a:hover { text-decoration-thickness: 3px; }
 
 /* ---- emberskald ---- */
 .ember-head { display: grid; gap: 22px clamp(36px, 6vw, 96px); margin-bottom: clamp(32px, 4vw, 56px); align-items: end; }
+.ember-head .words { display: grid; gap: 22px; }
 .ember-shots { display: grid; gap: 14px; }
 .ember-shots img { width: 100%; height: 100%; object-fit: cover; border-radius: 6px; background: var(--ink); }
 .rows { margin-top: clamp(28px, 4vw, 52px); border-top: 1.5px solid var(--ink); }
