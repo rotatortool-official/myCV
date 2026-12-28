@@ -117,7 +117,7 @@ a:hover { text-decoration-thickness: 3px; }
 .film { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: #06080c; }
 .film a { position: absolute; inset: 0; }
 .film a[hidden] { display: none; }
-.film img { height: 100%; object-fit: cover; border-radius: 0; }
+.film img { width: 100%; height: 100%; object-fit: cover; border-radius: 0; }
 .film iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .film .btn { position: absolute; left: 50%; bottom: 7%; transform: translateX(-50%); gap: 12px; white-space: nowrap; }
 .film a:hover .btn { background: var(--signal-hot); border-color: var(--signal-hot); }
@@ -152,7 +152,8 @@ a:hover { text-decoration-thickness: 3px; }
 /* ---- emberskald ---- */
 .ember-head { display: grid; gap: 22px clamp(36px, 6vw, 96px); margin-bottom: clamp(32px, 4vw, 56px); align-items: end; }
 .ember-head .words { display: grid; gap: 22px; }
-.showcase { margin-bottom: clamp(24px, 3vw, 40px); }
+/* Centred, and never taller than the screen. */
+.showcase { width: min(100%, 1280px, 136svh); margin: 0 auto clamp(24px, 3vw, 40px); }
 .showcase figcaption { margin-top: 14px; color: var(--ink-2); }
 .ember-shots { display: grid; gap: 14px; }
 .ember-shots img { width: 100%; height: 100%; object-fit: cover; border-radius: 6px; background: var(--ink); }
