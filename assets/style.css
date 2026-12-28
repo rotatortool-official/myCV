@@ -197,7 +197,8 @@ a:hover { text-decoration-thickness: 3px; }
 @media (min-width: 860px) {
   .about { grid-template-columns: auto minmax(0, 1fr); }
   .rot-top { grid-template-columns: 7fr 5fr; align-items: end; }
-  .deck.on { grid-template-columns: 284px minmax(0, 1fr); align-items: stretch; }
+  /* Centred like the showcase; 332px is the menu and the gap beside the screen. */
+  .deck.on { grid-template-columns: 284px minmax(0, 1fr); align-items: stretch; width: min(100%, 1400px, 332px + 128svh); margin-inline: auto; }
   .dial { grid-template-columns: 1fr; grid-template-rows: 48px minmax(0, 1fr) 48px; align-items: stretch; margin-bottom: 42px; }
   .nudge svg { transform: none; } .nudge.next svg { transform: rotate(180deg); }
   .drum {
