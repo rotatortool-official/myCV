@@ -38,7 +38,7 @@
   }
   function choose(i, focus) {
     i = round(i); goal = pos + near(i - pos);
-    if (i !== chosen) stop();
+    if (i !== chosen) film.stop(tour);
     chosen = i;
     tabs.forEach((t, k) => { t.setAttribute('aria-selected', k === i); t.tabIndex = k === i ? 0 : -1; });
     panels.forEach((p, k) => p.hidden = k !== i);
@@ -74,28 +74,14 @@
   addEventListener('pointerup', drop); addEventListener('pointercancel', drop);
   upright.addEventListener('change', draw);
 
-  // The YouTube player loads only after a click, and stops when the drum turns on.
-  const film = deck.querySelector('.film'), cover = film.querySelector('a');
-  function stop() {
-    const f = film.querySelector('iframe');
-    if (f) { f.remove(); cover.hidden = false; }
-  }
-  const plain = e => !(e.ctrlKey || e.metaKey || e.shiftKey);
-  function play(quiet) {
-    stop();
-    const f = document.createElement('iframe');
-    f.src = 'https://www.youtube-nocookie.com/embed/shfXFBE--zI?autoplay=1&rel=0&playsinline=1' + (quiet ? '&mute=1' : '');
-    f.title = 'A 1-minute tour of Rotator'; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
-    f.allowFullscreen = true; f.referrerPolicy = 'strict-origin-when-cross-origin';
-    cover.hidden = true; film.append(f); f.focus({ preventScroll: true });
-  }
-  cover.addEventListener('click', e => { if (plain(e)) { e.preventDefault(); play(); } });
+  // The tour (film.js) stops when the drum turns on.
+  const tour = deck.querySelector('.film');
 
   // "See my work" goes straight to the tour and starts it. Muted: nobody asked for
   // music yet, and phones only let a muted video start by itself.
   document.getElementById('see-work').addEventListener('click', e => {
-    if (!plain(e)) return;
-    e.preventDefault(); choose(0); play(true);
+    if (!film.plain(e)) return;
+    e.preventDefault(); choose(0); film.play(tour, true);
     deck.scrollIntoView({ behavior: still.matches ? 'auto' : 'smooth', block: deck.offsetHeight < innerHeight ? 'center' : 'start' });
   });
 
